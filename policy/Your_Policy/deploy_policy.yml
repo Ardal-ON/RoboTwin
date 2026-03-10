@@ -6,4 +6,36 @@ ckpt_setting: null
 seed: null
 instruction_type: unseen
 
-# Add Parameters You Need
+# SmolVLA evaluation configuration
+# Path to a local LeRobot checkpoint directory, a checkpoint step folder containing
+# `pretrained_model/`, or a HF model id.
+checkpoint_path: null
+
+# Dataset metadata used for normalization stats and feature schema.
+dataset_repo_id: robotwin/click_bell_aloha-agilex_clean_50
+dataset_root: ../../data/lerobot/robotwin/click_bell_aloha-agilex_clean_50
+
+# Inference settings
+policy_device: cuda
+use_amp: true
+action_type: qpos
+strict_action_dim: true
+# Must match conversion script state layout (16D): left_endpose + left_gripper + right_endpose + right_gripper
+state_sources:
+  - endpose.left_endpose
+  - endpose.left_gripper
+  - endpose.right_endpose
+  - endpose.right_gripper
+robot_type: aloha
+
+# Keep camera keys aligned with converted RoboTwin dataset features.
+camera_sources:
+  observation.images.front_camera_rgb: observation.front_camera.rgb
+  observation.images.head_camera_rgb: observation.head_camera.rgb
+  observation.images.left_camera_rgb: observation.left_camera.rgb
+
+# Match SmolVLA pretrained camera key names used during train/eval preprocessing.
+rename_map:
+  observation.images.front_camera_rgb: observation.images.camera1
+  observation.images.head_camera_rgb: observation.images.camera2
+  observation.images.left_camera_rgb: observation.images.camera3
